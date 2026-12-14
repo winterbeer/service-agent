@@ -1,0 +1,13 @@
+node_modules/
+.wrangler/
+.vite/
+.dev.vars
+*.log
+__pycache__/
+*.pyc
+checks.json
+*.xlsx
+wrangler.local*.jsonc
+secrets*.txt
+.env
+.env.*

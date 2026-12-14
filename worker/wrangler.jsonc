@@ -1,0 +1,36 @@
+{
+  // service follow-up agent - runs on the Cloudflare Workers FREE plan.
+  "name": "service-followup-agent",
+  "main": "src/index.ts",
+  // the skill (SKILL.md + run_checks.py) is bundled so cloud sessions get it from get_instructions (no GitHub)
+  "rules": [{ "type": "Text", "globs": ["**/*.md", "**/*.py"], "fallthrough": true }],
+  "compatibility_date": "2026-11-01",
+
+  // One Durable Object per branch (DEL, BLR, ...). Free plan only allows SQLite-backed classes.
+  "durable_objects": {
+    "bindings": [{ "name": "BRANCH", "class_name": "BranchMemory" }]
+  },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["BranchMemory"] }],
+
+  // Control data: branch registry, engineer -> branch, city -> branch.
+  "d1_databases": [
+    {
+      "binding": "CONTROL",
+      "database_name": "service-control",
+      "database_id": "<YOUR_D1_DATABASE_ID>"
+    }
+  ],
+
+  // Workers AI for speech-to-text (Whisper). Free: 10,000 neurons/day.
+  "ai": { "binding": "AI" },
+
+  // Safety net for cloud reviews (failed start, crashed session, weekly deadline). Cron triggers are free.
+  "triggers": { "crons": ["*/5 * * * *"] },
+
+  "vars": {
+    "WHISPER_MODEL": "@cf/openai/whisper-large-v3-turbo",
+    "TIMEZONE_OFFSET_MINUTES": "330"
+  }
+  // Secrets (set with `wrangler secret put`): MCP_SECRET, ADMIN_SECRET, MGMT_SECRET (management report page),
+  // optional ROUTINE_FIRE_URL + ROUTINE_TOKEN (claude.ai scheduled task API trigger: starts the cloud review on Submit)
+}

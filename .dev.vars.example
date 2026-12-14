@@ -1,0 +1,8 @@
+# Copy to worker/.dev.vars for local development (git-ignored). Use long random strings:
+#   node -e "console.log(require('crypto').randomBytes(24).toString('base64url'))"
+MCP_SECRET=replace-me
+ADMIN_SECRET=replace-me
+MGMT_SECRET=replace-me
+# Optional: claude.ai scheduled-task API trigger that starts the cloud review session
+# ROUTINE_FIRE_URL=
+# ROUTINE_TOKEN=
