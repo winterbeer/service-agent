@@ -17,6 +17,12 @@ exact quote from the coordinator's own answer.
 > This is a sanitized public version of a production project. All names, companies, ticket numbers,
 > branch data, URLs and IDs are fictional placeholders. Bring your own Cloudflare account, sheet and secrets.
 
+## Demo
+
+[![Watch the demo](https://img.shields.io/badge/▶_Watch_the_demo-Google_Drive-4285F4?style=for-the-badge&logo=googledrive&logoColor=white)](https://drive.google.com/file/d/110wYCE0-0kqg7K5IyxX9Q9dHrXhNclnF/view?usp=sharing)
+
+A walkthrough of the agent in use. Click to watch on Google Drive.
+
 ## Architecture
 
 ```
